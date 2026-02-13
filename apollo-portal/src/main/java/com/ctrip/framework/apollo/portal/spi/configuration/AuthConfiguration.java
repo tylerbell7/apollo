@@ -43,7 +43,7 @@ import com.ctrip.framework.apollo.portal.spi.springsecurity.SpringSecurityUserSe
 
 import java.text.MessageFormat;
 import java.util.Collections;
-import javax.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityManagerFactory;
 import javax.sql.DataSource;
 
 import org.hibernate.dialect.Dialect;
