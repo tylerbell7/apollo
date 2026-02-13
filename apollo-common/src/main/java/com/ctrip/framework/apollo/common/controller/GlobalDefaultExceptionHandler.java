@@ -27,9 +27,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.ConstraintViolationException;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.event.Level;
@@ -75,7 +75,7 @@ public class GlobalDefaultExceptionHandler {
   @ExceptionHandler(HttpStatusCodeException.class)
   public ResponseEntity<Map<String, Object>> restTemplateException(HttpServletRequest request,
       HttpStatusCodeException ex) {
-    return handleError(request, ex.getStatusCode(), ex);
+    return handleError(request, HttpStatus.valueOf(ex.getStatusCode().value()), ex);
   }
 
   @ExceptionHandler(AccessDeniedException.class)
@@ -128,7 +128,7 @@ public class GlobalDefaultExceptionHandler {
         // service
         errorAttributes =
             gson.fromJson(((HttpStatusCodeException) ex).getResponseBodyAsString(), mapType);
-        status = ((HttpStatusCodeException) ex).getStatusCode();
+        status = HttpStatus.valueOf(((HttpStatusCodeException) ex).getStatusCode().value());
         errorHandled = true;
       } catch (Throwable th) {
         // ignore

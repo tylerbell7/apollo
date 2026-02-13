@@ -26,7 +26,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
 import org.springframework.data.domain.Sort.Order;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Service
 public class ApolloAuditLogService {
 
   private final ApolloAuditLogRepository logRepository;
@@ -35,10 +39,12 @@ public class ApolloAuditLogService {
     this.logRepository = logRepository;
   }
 
+  @Transactional
   public ApolloAuditLog save(ApolloAuditLog auditLog) {
     return logRepository.save(auditLog);
   }
 
+  @Transactional
   public void logSpan(ApolloAuditSpan span) {
 
     ApolloAuditLog auditLog = ApolloAuditLog.builder().traceId(span.traceId()).spanId(span.spanId())
