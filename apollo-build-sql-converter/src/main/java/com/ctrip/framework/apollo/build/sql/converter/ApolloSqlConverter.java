@@ -60,7 +60,7 @@ public class ApolloSqlConverter {
   }
 
   private static Configuration createConfiguration(String srcDir) {
-    Configuration configuration = new Configuration(Configuration.VERSION_2_3_32);
+    Configuration configuration = new Configuration(Configuration.VERSION_2_3_33);
     try {
       configuration.setDirectoryForTemplateLoading(new File(srcDir));
     } catch (IOException e) {
